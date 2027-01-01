@@ -1,125 +1,727 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#0b1220">
-    <title>CryptoPoint | تحلیل و سیگنال</title>
-    <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--txt:#edf3ff;--muted:#9aabc4;--green:#25d695;--red:#ff667d;--yellow:#f4c768;--blue:#69a8ff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b);color:var(--txt);font:14px Tahoma,Arial}.wrap{max-width:920px;margin:auto;padding:16px 13px 40px}.top,.signalhead,.row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.brand{font-size:23px;font-weight:bold}.brand span{color:var(--green)}.sub,.muted,small{color:var(--muted);font-size:11px}.pill,.tag{border:1px solid var(--line);border-radius:20px;padding:6px 10px}.hero,.panel,.stat,.signal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0}.hero{background:linear-gradient(135deg,#142944,#142035)}.hero h1{font-size:18px;margin:0 0 8px}.hero p,.note{font-size:12px;line-height:1.9;color:#b5c5dc}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat b{display:block;font-size:18px;margin-top:7px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field input,.field select,button{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit}.actions{display:flex;gap:8px;margin:10px 0}.btn{font-weight:bold;cursor:pointer}.primary{background:var(--green);color:#06251b;border:0;flex:1}.secondary{background:var(--panel2)}.status{font-size:11px;color:var(--muted);line-height:1.8;margin:8px 2px}.cards{display:grid;gap:9px}.coin{font-weight:bold;font-size:15px}.buy{background:#123d32;color:var(--green)}.sell{background:#421f2a;color:var(--red)}.wait{background:#3a3321;color:var(--yellow)}.scoreline{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--muted)}.bar{height:8px;background:#263650;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--blue)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.metric{background:#0d1727;border-radius:9px;padding:8px}.metric small{display:block}.metric b{display:block;margin-top:5px;font-size:12px;direction:ltr;text-align:right}.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}.error{color:var(--red)}footer{text-align:center;color:#71829b;font-size:10px;margin:25px 0}@media(min-width:650px){.controls{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:1fr 1fr}}
-</style></head>
-    <body>
-      <main class="wrap">
-        <header class="top">
-          <div>
-            <div class="brand">Crypto<span>Point</span>
-          </div>
-          <div class="sub">اسکن بازار و تحلیل تکنیکال رمزارزها</div>
-        </div>
-        <div class="pill" id="live">● آماده اتصال</div>
-      </header>
-      <section class="hero">
-        <h1>دستیار بررسی فرصت‌های بازار</h1>
-        <p>قیمت و کندل از Bybit دریافت می‌شود. امتیاز فنی، قدرت هم‌جهتی شاخص‌هاست و احتمال قطعی سود نیست.</p>
-      </section>
-      <div class="stats">
-        <div class="stat">
-          <small>ارزهای بررسی‌شده</small>
-          <b id="count">—</b>
-        </div>
-        <div class="stat">
-          <small>فرصت‌های خرید</small>
-          <b id="buys" style="color:var(--green)">—</b>
-        </div>
-        <div class="stat">
-          <small>فرصت‌های فروش</small>
-          <b id="sells" style="color:var(--red)">—</b>
-        </div>
-      </div>
-      <section class="panel">
-        <div class="controls">
-          <div class="field">
-            <label>نوع بازار</label>
-            <select id="market">
-              <option value="spot">اسپات</option>
-              <option value="linear">اهرم‌دار (قرارداد خطی)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>بازه زمانی</label>
-            <select id="tf">
-              <option value="5">۵ دقیقه</option>
-              <option value="15">۱۵ دقیقه</option>
-              <option value="30">۳۰ دقیقه</option>
-              <option value="60" selected>۱ ساعت</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>تعداد ارزهای اسکن</label>
-            <select id="limit">
-              <option>20</option>
-              <option selected>40</option>
-              <option>60</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>اهرم نمایشی</label>
-            <select id="lev">
-              <option>1</option>
-              <option>2</option>
-              <option selected>3</option>
-              <option>5</option>
-            </select>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn primary" id="scan">شروع اسکن بازار</button>
-          <button class="btn secondary" id="refresh">به‌روزرسانی</button>
-        </div>
-        <div class="status" id="status">برای دریافت قیمت‌ها، شروع اسکن بازار را بزنید.</div>
-      </section>
-      <section class="panel">
-        <h3 style="font-size:15px;margin:2px 0 10px">جستجوی دستی ارز</h3>
-        <div class="field">
-          <label for="manualSymbol">نماد ارز (مثلاً BTC یا BTCUSDT)</label>
-          <input id="manualSymbol" placeholder="مثلاً HOME یا BTCUSDT" autocomplete="off">
-        </div>
-        <div class="actions">
-          <button class="btn primary" id="manualBtn">تحلیل همین ارز</button>
-        </div>
-        <div class="status" id="manualStatus">نماد را وارد کن؛ با بازار و تایم‌فریم انتخاب‌شده تحلیل می‌شود.</div>
-        <div id="manualResult">
-        </div>
-      </section>
-      <div class="row">
-        <h3 style="font-size:15px">نتیجه اسکن</h3>
-        <small id="updated">هنوز اسکن نشده</small>
-      </div>
-      <div class="cards" id="results">
-        <div class="empty">هنوز داده‌ای دریافت نشده است.</div>
-      </div>
-      <div class="note">امتیاز فنی از ۱۰۰، احتمال موفقیت نیست. درصد برد واقعی فقط با بک‌تست معتبر و نتایج معاملات بسته‌شده قابل محاسبه است؛ این نسخه درصد ساختگی نشان نمی‌دهد. حد سود و ضرر نمونه محاسباتی‌اند و تضمین اجرا یا سود نیستند.</div>
-      <footer>CryptoPoint • ابزار کمکی تحلیل، نه توصیه مالی</footer>
-    </main>
-    <script>
-const $=id=>document.getElementById(id),api='https://api.bybit.com';let busy=false;
-const fmt=n=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:8});
-async function get(path){const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000);try{const r=await fetch(api+path,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.retCode!==0)throw Error(j.retMsg||'خطای API');return j.result}finally{clearTimeout(tm)}}
-function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
-function rsi(a){let g=0,l=0;for(let i=a.length-14;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
-async function analyze(raw){let symbol=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!symbol.endsWith('USDT'))symbol+='USDT';const cat=$('market').value,iv=$('tf').value;
-const [k,t]=await Promise.all([get(`/v5/market/kline?category=${cat}&symbol=${symbol}&interval=${iv}&limit=80`),get(`/v5/market/tickers?category=${cat}&symbol=${symbol}`)]);
-if(!t.list?.length)throw Error('نماد در بازار انتخاب‌شده Bybit پیدا نشد.');const ticker=t.list[0],candles=k.list.slice().reverse().slice(0,-1),cl=candles.map(x=>Number(x[4])).filter(Number.isFinite);if(cl.length<30)throw Error('کندل بسته‌شده کافی نیست.');
-const fast=ema(cl.slice(-35),9),slow=ema(cl.slice(-50),21),r=rsi(cl),price=Number(ticker.lastPrice),prev=Number(ticker.prevPrice24h),change=prev?(price/prev-1)*100:0;
-const vols=candles.map(x=>Number(x[5])||0),vavg=vols.slice(-21,-1).reduce((a,b)=>a+b,0)/Math.max(1,vols.slice(-21,-1).length),rv=vavg?vols.at(-1)/vavg:0,mom=(price/cl[Math.max(0,cl.length-4)]-1)*100;
-let L=(fast>slow?25:0)+(r>=52&&r<=70?20:0)+(mom>.25?20:0)+(rv>=1.2?15:0)+(fast>slow*1.001?10:0),S=(fast<slow?25:0)+(r>=30&&r<=48?20:0)+(mom<-.25?20:0)+(rv>=1.2?15:0)+(fast<slow*.999?10:0);
-let side=L>=S?(L>=60?'LONG':'BUY WATCH'):(S>=60?'SHORT':'SELL WATCH'),score=Math.min(95,Math.max(L,S)),atr=candles.slice(-14).reduce((a,c)=>a+Number(c[2])-Number(c[3]),0)/14,risk=Math.max(atr*1.5,price*.006),long=side==='LONG'||side==='BUY WATCH';
-return{symbol,price,change,rsi:r,rv,side,score,entry:price,stop:long?price-risk:price+risk,tp1:long?price+risk*1.8:price-risk*1.8,tp2:long?price+risk*2.5:price-risk*2.5,tp3:long?price+risk*3.2:price-risk*3.2,turnover:Number(ticker.turnover24h)||0}}
-function card(x){let cls=x.side==='LONG'?'buy':x.side==='SHORT'?'sell':'wait',label=({'LONG':'لانگ احتمالی','SHORT':'شورت احتمالی','BUY WATCH':'زیرنظر خرید','SELL WATCH':'زیرنظر فروش'})[x.side];return `<article class="signal"><div class="signalhead"><div><div class="coin">${x.symbol.replace('USDT','')} <span class="muted">/ USDT</span></div><div class="muted">تغییر ۲۴ساعته: ${x.change.toFixed(2)}٪ • RSI: ${x.rsi.toFixed(1)}</div></div><span class="tag ${cls}">${label}</span></div><div class="scoreline"><span>امتیاز فنی (نه احتمال سود)</span><b>${Math.round(x.score)} از ۱۰۰</b></div><div class="bar"><i style="width:${x.score}%"></i></div><div class="muted" style="margin-top:7px">احتمال موفقیت آماری: هنوز داده کافی برای محاسبه وجود ندارد.</div><div class="metrics"><div class="metric"><small>قیمت / ورود</small><b>${fmt(x.entry)}</b></div><div class="metric"><small>هدف ۱</small><b style="color:var(--green)">${fmt(x.tp1)}</b></div><div class="metric"><small>حد ضرر</small><b style="color:var(--red)">${fmt(x.stop)}</b></div></div><div class="metrics"><div class="metric"><small>هدف ۲</small><b style="color:var(--green)">${fmt(x.tp2)}</b></div><div class="metric"><small>هدف ۳</small><b style="color:var(--green)">${fmt(x.tp3)}</b></div><div class="metric"><small>حجم نسبی</small><b>${fmt(x.rv)}x</b></div></div><div class="muted" style="margin-top:9px">حجم گردش ۲۴ساعته: ${fmt(x.turnover)} USDT</div></article>`}
-async function scan(){if(busy)return;busy=true;$('scan').disabled=true;$('status').textContent='در حال دریافت فهرست بازار...';$('live').textContent='● در حال اتصال';try{let cat=$('market').value,inst=await get(`/v5/market/instruments-info?category=${cat}&limit=1000`),allowed=new Set(inst.list.filter(x=>x.status==='Trading'&&x.quoteCoin==='USDT'&&(cat==='spot'||x.contractType==='LinearPerpetual')).map(x=>x.symbol)),tick=await get(`/v5/market/tickers?category=${cat}`),list=tick.list.filter(x=>allowed.has(x.symbol)&&Number(x.turnover24h)>0).sort((a,b)=>Number(b.turnover24h)-Number(a.turnover24h)).slice(0,Number($('limit').value)),out=[];
-for(let i=0;i<list.length;i++){try{out.push(await analyze(list[i].symbol))}catch(e){}$('status').textContent=`در حال تحلیل ${i+1} از ${list.length}`;}
-out.sort((a,b)=>b.score-a.score);$('count').textContent=out.length;$('buys').textContent=out.filter(x=>x.side==='LONG'||x.side==='BUY WATCH').length;$('sells').textContent=out.filter(x=>x.side==='SHORT'||x.side==='SELL WATCH').length;$('results').innerHTML=out.length?out.map(card).join(''):'<div class="empty">داده‌ای دریافت نشد.</div>';$('updated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR');$('status').textContent='اسکن تمام شد.';$('live').textContent='● متصل'}catch(e){$('status').textContent='خطا: '+e.message;$('live').textContent='● خطا در اتصال'}finally{busy=false;$('scan').disabled=false}}
-async function manual(){let s=$('manualSymbol').value.trim();if(!s){$('manualStatus').textContent='ابتدا نماد را وارد کن.';return}$('manualBtn').disabled=true;$('manualStatus').textContent='در حال تحلیل '+s.toUpperCase()+'...';$('manualResult').innerHTML='';try{let x=await analyze(s);$('manualResult').innerHTML=card(x);$('manualStatus').textContent='تحلیل دستی انجام شد.'}catch(e){$('manualStatus').textContent='خطا: '+e.message}finally{$('manualBtn').disabled=false}}
-$('scan').onclick=scan;$('refresh').onclick=scan;$('manualBtn').onclick=manual;$('manualSymbol').addEventListener('keydown',e=>{if(e.key==='Enter')manual()});
-</script></body>
-  </html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>CryptoPoint | تحلیل و سیگنال</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--txt:#edf3ff;--muted:#9aabc4;--green:#25d695;--red:#ff667d;--yellow:#f4c768;--blue:#69a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b);color:var(--txt);font:14px Tahoma,Arial}
+.wrap{max-width:920px;margin:auto;padding:16px 13px 40px}
+.top,.signalhead,.row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:bold}
+.brand span{color:var(--green)}
+.sub,.muted,small{color:var(--muted);font-size:11px}
+.pill,.tag{border:1px solid var(--line);border-radius:20px;padding:6px 10px}
+.hero,.panel,.stat,.signal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#142944,#142035)}
+.hero h1{font-size:18px;margin:0 0 8px}
+.hero p,.note{font-size:12px;line-height:1.9;color:#b5c5dc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat b{display:block;font-size:18px;margin-top:7px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.field input,.field select,button{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit}
+.actions{display:flex;gap:8px;margin:10px 0}
+.btn{font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--green);color:#06251b;border:0;flex:1}
+.secondary{background:var(--panel2)}
+.status{font-size:11px;color:var(--muted);line-height:1.8;margin:8px 2px}
+.cards{display:grid;gap:9px}
+.coin{font-weight:bold;font-size:15px}
+.buy{background:#123d32;color:var(--green)}
+.sell{background:#421f2a;color:var(--red)}
+.wait{background:#3a3321;color:var(--yellow)}
+.scoreline{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--muted)}
+.bar{height:8px;background:#263650;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.metric{background:#0d1727;border-radius:9px;padding:8px;min-width:0}
+.metric small{display:block}
+.metric b{display:block;margin-top:5px;font-size:12px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}
+.error{color:var(--red)}
+footer{text-align:center;color:#71829b;font-size:10px;margin:25px 0}
+@media(min-width:650px){.controls{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+<div>
+<div class="brand">Crypto<span>Point</span></div>
+<div class="sub">اسکن بازار و تحلیل تکنیکال رمزارزها</div>
+</div>
+<div class="pill" id="live">● آماده اتصال</div>
+</header>
+
+<section class="hero">
+<h1>دستیار بررسی فرصت‌های بازار</h1>
+<p>قیمت و کندل از Bybit دریافت می‌شود. امتیاز فنی، قدرت هم‌جهتی شاخص‌هاست و احتمال قطعی سود نیست.</p>
+</section>
+
+<div class="stats">
+<div class="stat">
+<small>ارزهای بررسی‌شده</small>
+<b id="count">—</b>
+</div>
+<div class="stat">
+<small>فرصت‌های خرید</small>
+<b id="buys" style="color:var(--green)">—</b>
+</div>
+<div class="stat">
+<small>فرصت‌های فروش</small>
+<b id="sells" style="color:var(--red)">—</b>
+</div>
+</div>
+
+<section class="panel">
+<div class="controls">
+<div class="field">
+<label>نوع بازار</label>
+<select id="market">
+<option value="spot">اسپات</option>
+<option value="linear">اهرم‌دار (قرارداد خطی)</option>
+</select>
+</div>
+<div class="field">
+<label>بازه زمانی</label>
+<select id="tf">
+<option value="5">۵ دقیقه</option>
+<option value="15">۱۵ دقیقه</option>
+<option value="30">۳۰ دقیقه</option>
+<option value="60" selected>۱ ساعت</option>
+</select>
+</div>
+<div class="field">
+<label>تعداد ارزهای اسکن</label>
+<select id="limit">
+<option>20</option>
+<option selected>40</option>
+<option>60</option>
+</select>
+</div>
+<div class="field">
+<label>اهرم نمایشی</label>
+<select id="lev">
+<option>1</option>
+<option>2</option>
+<option selected>3</option>
+<option>5</option>
+</select>
+</div>
+</div>
+
+<div class="actions">
+<button class="btn primary" id="scan">شروع اسکن بازار</button>
+<button class="btn secondary" id="refresh">به‌روزرسانی</button>
+</div>
+<div class="status" id="status">برای دریافت قیمت‌ها، شروع اسکن بازار را بزنید.</div>
+</section>
+
+<section class="panel">
+<h3 style="font-size:15px;margin:2px 0 10px">جستجوی دستی ارز</h3>
+<div class="field">
+<label for="manualSymbol">نماد ارز (مثلاً BTC یا BTCUSDT)</label>
+<input id="manualSymbol" placeholder="مثلاً HOME یا BTCUSDT" autocomplete="off">
+</div>
+<div class="actions">
+<button class="btn primary" id="manualBtn">تحلیل همین ارز</button>
+</div>
+<div class="status" id="manualStatus">نماد را وارد کن؛ با بازار و تایم‌فریم انتخاب‌شده تحلیل می‌شود.</div>
+<div id="manualResult"></div>
+</section>
+
+<div class="row">
+<h3 style="font-size:15px">نتیجه اسکن</h3>
+<small id="updated">هنوز اسکن نشده</small>
+</div>
+
+<div class="cards" id="results">
+<div class="empty">هنوز داده‌ای دریافت نشده است.</div>
+</div>
+
+<div class="note">
+امتیاز فنی از ۱۰۰، احتمال سود نیست. احتمال موفقیت آماری فقط با بک‌تست معتبر قابل محاسبه است. حد سود و ضرر نمونه محاسباتی‌اند و تضمین اجرا یا سود نیستند.
+</div>
+
+<footer>CryptoPoint • ابزار کمکی تحلیل، نه توصیه مالی</footer>
+</main>
+
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const API='https://api.bybit.com';
+
+let busy=false;
+let manualBusy=false;
+
+const fmt=n=>{
+ n=Number(n);
+ if(!Number.isFinite(n))return '—';
+ return n.toLocaleString('en-US',{maximumFractionDigits:8});
+};
+
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+/* دریافت اطلاعات با زمان انتظار و تلاش مجدد */
+async function get(path){
+
+ let lastError=null;
+
+ for(let attempt=1;attempt<=3;attempt++){
+
+  const controller=new AbortController();
+  let timedOut=false;
+
+  const timer=setTimeout(()=>{
+   timedOut=true;
+   controller.abort();
+  },20000);
+
+  try{
+
+   const response=await fetch(API+path,{
+    method:'GET',
+    signal:controller.signal,
+    cache:'no-store',
+    headers:{'Accept':'application/json'}
+   });
+
+   if(!response.ok){
+    throw new Error('HTTP '+response.status);
+   }
+
+   const data=await response.json();
+
+   if(data.retCode!==0){
+    throw new Error(data.retMsg||'خطای Bybit API');
+   }
+
+   if(!data.result){
+    throw new Error('پاسخ بازار خالی است');
+   }
+
+   return data.result;
+
+  }catch(error){
+
+   if(timedOut){
+    lastError=new Error('زمان پاسخ سرور تمام شد');
+   }else if(error.name==='AbortError'){
+    lastError=new Error('درخواست توسط مرورگر لغو شد');
+   }else{
+    lastError=error;
+   }
+
+   console.warn('API attempt '+attempt,lastError.message);
+
+   if(attempt<3){
+    await sleep(attempt*1200);
+   }
+
+  }finally{
+   clearTimeout(timer);
+  }
+ }
+
+ throw lastError||new Error('ارتباط با سرور برقرار نشد');
+}
+
+/* میانگین متحرک نمایی */
+function ema(values,period){
+
+ if(!values.length)return 0;
+
+ const k=2/(period+1);
+ let value=values[0];
+
+ for(let i=1;i<values.length;i++){
+  value=values[i]*k+value*(1-k);
+ }
+
+ return value;
+}
+
+/* شاخص RSI */
+function rsi(values){
+
+ if(values.length<15)return 50;
+
+ let gains=0;
+ let losses=0;
+
+ for(let i=values.length-14;i<values.length;i++){
+
+  const diff=values[i]-values[i-1];
+
+  if(diff>0)gains+=diff;
+  else losses-=diff;
+
+ }
+
+ if(losses===0)return gains===0?50:100;
+
+ return 100-(100/(1+gains/losses));
+}
+
+/* تحلیل هر ارز */
+async function analyze(raw,tickerOverride=null){
+
+ let symbol=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+ if(!symbol)throw new Error('نماد نامعتبر است');
+
+ if(!symbol.endsWith('USDT'))symbol+='USDT';
+
+ const category=$('market').value;
+ const interval=$('tf').value;
+
+ let ticker=tickerOverride;
+
+ if(!ticker){
+
+  const t=await get(
+   '/v5/market/tickers?category='+category+
+   '&symbol='+encodeURIComponent(symbol)
+  );
+
+  if(!t.list||!t.list.length){
+   throw new Error('نماد در این بازار پیدا نشد');
+  }
+
+  ticker=t.list[0];
+ }
+
+ const k=await get(
+  '/v5/market/kline?category='+category+
+  '&symbol='+encodeURIComponent(symbol)+
+  '&interval='+interval+'&limit=100'
+ );
+
+ if(!k.list||k.list.length<30){
+  throw new Error('کندل کافی دریافت نشد');
+ }
+
+ // حذف کندل در حال تشکیل
+ const candles=k.list.slice().reverse();
+
+ const closed=candles.slice(0,-1);
+
+ const closes=closed.map(x=>Number(x[4]));
+
+ if(closes.length<30||closes.some(x=>!Number.isFinite(x))){
+  throw new Error('اطلاعات کندل نامعتبر است');
+ }
+
+ const price=Number(ticker.lastPrice);
+
+ if(!Number.isFinite(price)||price<=0){
+  throw new Error('قیمت معتبر دریافت نشد');
+ }
+
+ const fast=ema(closes.slice(-50),9);
+ const slow=ema(closes.slice(-50),21);
+ const r=rsi(closes);
+
+ const previous=Number(ticker.prevPrice24h)||0;
+ const change=previous?(price/previous-1)*100:0;
+
+ const volumes=closed.map(x=>Number(x[5])||0);
+
+ const recentVolumes=volumes.slice(-21,-1);
+
+ const averageVolume=
+  recentVolumes.reduce((a,b)=>a+b,0)/
+  Math.max(1,recentVolumes.length);
+
+ const relativeVolume=
+  averageVolume>0?
+  (volumes[volumes.length-1]/averageVolume):0;
+
+ const referenceIndex=Math.max(0,closes.length-4);
+
+ const momentum=
+  closes[referenceIndex]>0?
+  (price/closes[referenceIndex]-1)*100:0;
+
+ let longScore=0;
+ let shortScore=0;
+
+ if(fast>slow)longScore+=25;
+ if(fast<slow)shortScore+=25;
+
+ if(r>=52&&r<=70)longScore+=20;
+ if(r>=30&&r<=48)shortScore+=20;
+
+ if(momentum>0.25)longScore+=20;
+ if(momentum< -0.25)shortScore+=20;
+
+ if(relativeVolume>=1.2){
+  longScore+=15;
+  shortScore+=15;
+ }
+
+ if(fast>slow*1.001)longScore+=10;
+ if(fast<slow*0.999)shortScore+=10;
+
+ let side;
+
+ if(longScore>=60&&longScore>shortScore){
+  side='LONG';
+ }else if(shortScore>=60&&shortScore>longScore){
+  side='SHORT';
+ }else if(longScore>=shortScore){
+  side='BUY WATCH';
+ }else{
+  side='SELL WATCH';
+ }
+
+ const score=Math.max(longScore,shortScore);
+
+ // میانگین دامنه واقعی کندل‌ها
+ const recentCandles=closed.slice(-14);
+
+ const atr=recentCandles.reduce((sum,c)=>{
+  return sum+(Number(c[2])-Number(c[3]));
+ },0)/Math.max(1,recentCandles.length);
+
+ const risk=Math.max(atr*1.5,price*0.006);
+
+ const isLong=side==='LONG'||side==='BUY WATCH';
+
+ const stop=isLong?price-risk:price+risk;
+
+ const tp1=isLong?price+risk*1.8:price-risk*1.8;
+ const tp2=isLong?price+risk*2.5:price-risk*2.5;
+ const tp3=isLong?price+risk*3.2:price-risk*3.2;
+
+ return{
+  symbol,
+  price,
+  change,
+  rsi:r,
+  rv:relativeVolume,
+  side,
+  score,
+  entry:price,
+  stop,
+  tp1,
+  tp2,
+  tp3,
+  turnover:Number(ticker.turnover24h)||0
+ };
+}
+
+/* ساخت کارت تحلیل */
+function card(x){
+
+ const cls=
+  x.side==='LONG'?'buy':
+  x.side==='SHORT'?'sell':'wait';
+
+ const labels={
+  'LONG':'لانگ احتمالی',
+  'SHORT':'شورت احتمالی',
+  'BUY WATCH':'زیرنظر خرید',
+  'SELL WATCH':'زیرنظر فروش'
+ };
+
+ const lev=Number($('lev').value)||1;
+
+ const long=x.side==='LONG'||x.side==='BUY WATCH';
+
+ const riskPercent=
+  x.price>0?
+  Math.abs(x.price-x.stop)/x.price*100:0;
+
+ return `
+ <article class="signal">
+
+ <div class="signalhead">
+ <div>
+ <div class="coin">
+ ${x.symbol.replace('USDT','')}
+ <span class="muted">/ USDT</span>
+ </div>
+ <div class="muted">
+ تغییر ۲۴ساعته: ${x.change.toFixed(2)}٪
+ • RSI: ${x.rsi.toFixed(1)}
+ </div>
+ </div>
+ <span class="tag ${cls}">${labels[x.side]}</span>
+ </div>
+
+ <div class="scoreline">
+ <span>امتیاز فنی (نه احتمال سود)</span>
+ <b>${Math.round(x.score)} از ۱۰۰</b>
+ </div>
+
+ <div class="bar">
+ <i style="width:${x.score}%"></i>
+ </div>
+
+ <div class="muted" style="margin-top:7px">
+ احتمال موفقیت آماری: هنوز داده کافی برای محاسبه وجود ندارد.
+ </div>
+
+ <div class="metrics">
+ <div class="metric">
+ <small>قیمت / ورود</small>
+ <b>${fmt(x.entry)}</b>
+ </div>
+ <div class="metric">
+ <small>هدف ۱</small>
+ <b style="color:var(--green)">${fmt(x.tp1)}</b>
+ </div>
+ <div class="metric">
+ <small>حد ضرر</small>
+ <b style="color:var(--red)">${fmt(x.stop)}</b>
+ </div>
+ </div>
+
+ <div class="metrics">
+ <div class="metric">
+ <small>هدف ۲</small>
+ <b style="color:var(--green)">${fmt(x.tp2)}</b>
+ </div>
+ <div class="metric">
+ <small>هدف ۳</small>
+ <b style="color:var(--green)">${fmt(x.tp3)}</b>
+ </div>
+ <div class="metric">
+ <small>حجم نسبی</small>
+ <b>${fmt(x.rv)}x</b>
+ </div>
+ </div>
+
+ <div class="muted" style="margin-top:9px">
+ حجم گردش ۲۴ساعته: ${fmt(x.turnover)} USDT
+ </div>
+
+ <div class="muted" style="margin-top:7px">
+ اهرم نمایشی: ${lev}x
+ • فاصله حد ضرر: ${riskPercent.toFixed(2)}٪
+ • جهت: ${long?'خرید / لانگ':'فروش / شورت'}
+ </div>
+
+ </article>`;
+}
+
+/* دریافت فهرست بازار */
+async function getMarketList(category,limit){
+
+ const instruments=await get(
+  '/v5/market/instruments-info?category='+category+'&limit=1000'
+ );
+
+ const allowed=new Set(
+  instruments.list
+  .filter(x=>
+   x.status==='Trading'&&
+   x.quoteCoin==='USDT'&&
+   (category==='spot'||x.contractType==='LinearPerpetual')
+  )
+  .map(x=>x.symbol)
+ );
+
+ const tickers=await get(
+  '/v5/market/tickers?category='+category
+ );
+
+ return tickers.list
+  .filter(x=>
+   allowed.has(x.symbol)&&
+   Number(x.turnover24h)>0
+  )
+  .sort((a,b)=>
+   Number(b.turnover24h)-Number(a.turnover24h)
+  )
+  .slice(0,limit);
+}
+
+/* اجرای کنترل‌شده اسکن */
+async function scan(){
+
+ if(busy)return;
+
+ busy=true;
+
+ $('scan').disabled=true;
+ $('refresh').disabled=true;
+
+ $('live').textContent='● در حال اتصال';
+ $('status').textContent='در حال دریافت فهرست بازار...';
+
+ let output=[];
+ let errors=0;
+ let completed=0;
+
+ $('count').textContent='0';
+ $('buys').textContent='0';
+ $('sells').textContent='0';
+
+ try{
+
+  const category=$('market').value;
+  const limit=Number($('limit').value);
+
+  const list=await getMarketList(category,limit);
+
+  if(!list.length){
+   throw new Error('هیچ ارز فعالی در بازار پیدا نشد');
+  }
+
+  $('status').textContent=
+   'فهرست '+list.length+' ارز دریافت شد؛ شروع تحلیل...';
+
+  // حداکثر سه درخواست تحلیل هم‌زمان
+  let index=0;
+
+  async function worker(){
+
+   while(index<list.length){
+
+    const current=index++;
+    const item=list[current];
+
+    try{
+
+     const result=await analyze(item.symbol,item);
+     output.push(result);
+
+    }catch(error){
+
+     errors++;
+
+     console.warn(
+      'Analysis failed: '+item.symbol,
+      error.message
+     );
+
+    }finally{
+
+     completed++;
+
+     $('status').textContent=
+      'تحلیل '+completed+' از '+list.length+
+      ' | موفق: '+output.length+
+      ' | ناموفق: '+errors;
+
+    }
+   }
+  }
+
+  await Promise.all([
+   worker(),
+   worker(),
+   worker()
+  ]);
+
+  output.sort((a,b)=>b.score-a.score);
+
+  $('count').textContent=output.length;
+
+  $('buys').textContent=output.filter(
+   x=>x.side==='LONG'||x.side==='BUY WATCH'
+  ).length;
+
+  $('sells').textContent=output.filter(
+   x=>x.side==='SHORT'||x.side==='SELL WATCH'
+  ).length;
+
+  $('results').innerHTML=output.length?
+   output.map(card).join(''):
+   '<div class="empty">تحلیلی دریافت نشد. اتصال بازار را بررسی کن.</div>';
+
+  $('updated').textContent=
+   'آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR');
+
+  $('live').textContent=output.length?
+   '● متصل':'● بدون داده';
+
+  $('status').textContent=
+   'اسکن پایان یافت. موفق: '+output.length+
+   ' | ناموفق: '+errors;
+
+ }catch(error){
+
+  $('live').textContent='● خطا در اتصال';
+
+  $('status').innerHTML=
+   '<span class="error">خطا: '+
+   String(error.message||error)+'</span>';
+
+  console.error('Scan error:',error);
+
+ }finally{
+
+  busy=false;
+
+  $('scan').disabled=false;
+  $('refresh').disabled=false;
+
+ }
+}
+
+/* جستجوی دستی */
+async function manual(){
+
+ if(manualBusy)return;
+
+ const symbol=$('manualSymbol').value.trim();
+
+ if(!symbol){
+  $('manualStatus').textContent='ابتدا نماد را وارد کن.';
+  return;
+ }
+
+ manualBusy=true;
+
+ $('manualBtn').disabled=true;
+ $('manualStatus').textContent=
+  'در حال تحلیل '+symbol.toUpperCase()+'...';
+
+ $('manualResult').innerHTML='';
+
+ try{
+
+  const result=await analyze(symbol);
+
+  $('manualResult').innerHTML=card(result);
+
+  $('manualStatus').textContent=
+   'تحلیل دستی با موفقیت انجام شد.';
+
+ }catch(error){
+
+  $('manualStatus').innerHTML=
+   '<span class="error">خطا: '+
+   String(error.message||error)+'</span>';
+
+ }finally{
+
+  manualBusy=false;
+  $('manualBtn').disabled=false;
+
+ }
+}
+
+/* اتصال دکمه‌ها */
+$('scan').addEventListener('click',scan);
+$('refresh').addEventListener('click',scan);
+$('manualBtn').addEventListener('click',manual);
+
+$('manualSymbol').addEventListener('keydown',event=>{
+ if(event.key==='Enter')manual();
+});
+
+</script>
+</body>
+</html>
